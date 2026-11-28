@@ -46,7 +46,7 @@
         <h1>یادداشت، مطالعه، پروژه و تمرکز. <span class="accent">همه در یک برنامه.</span></h1>
         <p class="lead">NoSidian یک برنامه یادداشت‌نویسی با مارک‌داون است که بدون اینترنت کار می‌کند. یادداشت‌ها، فلش‌کارت‌ها، پروژه‌ها، کتاب‌ها و فایل‌های PDF را یک‌جا نگه می‌دارد و همه چیز به صورت فایل‌های ساده روی دستگاه خودت ذخیره می‌شود.</p>
         <div class="actions">
-          <a class="btn btn-primary btn-lg" href="#download">
+          <a class="btn btn-primary btn-lg" href="#download" id="hero-download">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
             دانلود رایگان
           </a>
@@ -64,9 +64,9 @@
       <div class="hero-visual">
         <canvas id="graph-canvas" aria-hidden="true"></canvas>
         <figure class="hero-shot">
-          <img src="img/ws.webp" alt="فضای کار NoSidian با یک یادداشت باز، پنل ویژگی‌ها و فهرست فایل‌ها" width="1440" height="900" fetchpriority="high">
+          <img src="img/ws.webp" srcset="img/ws-sm.webp 720w, img/ws.webp 1440w" sizes="(max-width: 720px) 1px, (max-width: 960px) 90vw, 640px" alt="فضای کار NoSidian با یک یادداشت باز، پنل ویژگی‌ها و فهرست فایل‌ها" width="1440" height="900" fetchpriority="high">
         </figure>
-        <img class="hero-phone" src="img/m-start.webp" alt="صفحه شروع NoSidian روی گوشی" width="780" height="1688">
+        <img class="hero-phone" src="img/m-start.webp" srcset="img/m-start-sm.webp 390w, img/m-start.webp 780w" sizes="(max-width: 720px) 50vw, 200px" alt="صفحه شروع NoSidian روی گوشی" width="780" height="1688">
       </div>
     </div>
   </section>
@@ -88,8 +88,11 @@
         <p class="kicker">ویدیو معرفی</p>
         <h2>در چند دقیقه ببین NoSidian چطور کار می‌کند</h2>
       </div>
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/tYeOZwpG_Bg" title="ویدیو معرفی NoSidian" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="video-frame" id="video-frame">
+        <button type="button" class="video-poster" id="video-play" data-video="tYeOZwpG_Bg" aria-label="پخش ویدیو معرفی NoSidian">
+          <img src="https://i.ytimg.com/vi/tYeOZwpG_Bg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+          <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+        </button>
       </div>
       <p class="video-alt"><a href="https://youtu.be/tYeOZwpG_Bg" target="_blank" rel="noopener">دیدن ویدیو در یوتیوب</a></p>
     </div>
@@ -101,7 +104,7 @@
       <div class="section-head">
         <p class="kicker">گشت در برنامه</p>
         <h2>هر بخش را از نزدیک ببین</h2>
-        <p class="section-lead">این تصاویر از نسخه ۱.۲.۰ و گنجینه نمونه‌ای گرفته شده که همراه برنامه می‌آید. روی هر تصویر بزنی، بزرگ می‌شود.</p>
+        <p class="section-lead">این تصاویر از نسخه ۱.۲.۰ و گنجینه نمونه‌ای گرفته شده که همراه برنامه می‌آید. روی هر تصویر بزنی، بزرگ می‌شود.<span class="only-phone"> برای دیدن جزئیات روی گوشی، تصویر را لمس کن.</span></p>
       </div>
       <div class="tour">
         <div class="tour-tabs" role="tablist" aria-label="بخش‌های برنامه">
@@ -148,7 +151,7 @@
           </ul>
         </div>
         <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
-          <img src="img/ws.webp" alt="ویرایشگر مارک‌داون NoSidian در حالت دوپنجره" loading="lazy" width="1440" height="900">
+          <img src="img/ws.webp" srcset="img/ws-sm.webp 720w, img/ws.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="ویرایشگر مارک‌داون NoSidian در حالت دوپنجره" loading="lazy" width="1440" height="900">
         </button>
       </article>
 
@@ -165,7 +168,7 @@
           </ul>
         </div>
         <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
-          <img src="img/flashcards.webp" alt="صفحه فلش‌کارت‌ها با دسته‌های مختلف" loading="lazy" width="1440" height="900">
+          <img src="img/flashcards.webp" srcset="img/flashcards-sm.webp 720w, img/flashcards.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="صفحه فلش‌کارت‌ها با دسته‌های مختلف" loading="lazy" width="1440" height="900">
         </button>
       </article>
 
@@ -182,7 +185,7 @@
           </ul>
         </div>
         <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
-          <img src="img/kanban.webp" alt="تخته کانبان پروژه در NoSidian" loading="lazy" width="1440" height="900">
+          <img src="img/kanban.webp" srcset="img/kanban-sm.webp 720w, img/kanban.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="تخته کانبان پروژه در NoSidian" loading="lazy" width="1440" height="900">
         </button>
       </article>
 
@@ -199,7 +202,7 @@
           </ul>
         </div>
         <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
-          <img src="img/dashboard.webp" alt="داشبورد خانه با ویجت‌های مختلف" loading="lazy" width="1440" height="900">
+          <img src="img/dashboard.webp" srcset="img/dashboard-sm.webp 720w, img/dashboard.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="داشبورد خانه با ویجت‌های مختلف" loading="lazy" width="1440" height="900">
         </button>
       </article>
 
@@ -216,7 +219,7 @@
           </ul>
         </div>
         <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
-          <img src="img/zen.webp" alt="استودیوی تمرکز ذن با تایمر و صداهای محیطی" loading="lazy" width="1440" height="900">
+          <img src="img/zen.webp" srcset="img/zen-sm.webp 720w, img/zen.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="استودیوی تمرکز ذن با تایمر و صداهای محیطی" loading="lazy" width="1440" height="900">
         </button>
       </article>
 
@@ -233,7 +236,7 @@
           </ul>
         </div>
         <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
-          <img src="img/pet.webp" alt="همراه سه‌بعدی Kuro و آمار او" loading="lazy" width="1440" height="900">
+          <img src="img/pet.webp" srcset="img/pet-sm.webp 720w, img/pet.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="همراه سه‌بعدی Kuro و آمار او" loading="lazy" width="1440" height="900">
         </button>
       </article>
 
@@ -265,19 +268,19 @@
       </div>
       <div class="theme-grid">
         <figure class="theme-card">
-          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-light.webp" alt="NoSidian با تم روشن" loading="lazy" width="1440" height="900"></button>
+          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-light.webp" srcset="img/t-light-sm.webp 720w, img/t-light.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="NoSidian با تم روشن" loading="lazy" width="1440" height="900"></button>
           <figcaption>روشن</figcaption>
         </figure>
         <figure class="theme-card">
-          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-xmas.webp" alt="NoSidian با تم کریسمس" loading="lazy" width="1440" height="900"></button>
+          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-xmas.webp" srcset="img/t-xmas-sm.webp 720w, img/t-xmas.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="NoSidian با تم کریسمس" loading="lazy" width="1440" height="900"></button>
           <figcaption>کریسمس <span class="new">جدید</span></figcaption>
         </figure>
         <figure class="theme-card">
-          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-matrix.webp" alt="NoSidian با تم ماتریکس" loading="lazy" width="1440" height="900"></button>
+          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-matrix.webp" srcset="img/t-matrix-sm.webp 720w, img/t-matrix.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="NoSidian با تم ماتریکس" loading="lazy" width="1440" height="900"></button>
           <figcaption>ماتریکس <span class="new">جدید</span></figcaption>
         </figure>
         <figure class="theme-card">
-          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-papyrus.webp" alt="NoSidian با تم پاپیروس" loading="lazy" width="1440" height="900"></button>
+          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-papyrus.webp" srcset="img/t-papyrus-sm.webp 720w, img/t-papyrus.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 960px) 90vw, 640px" alt="NoSidian با تم پاپیروس" loading="lazy" width="1440" height="900"></button>
           <figcaption>پاپیروس</figcaption>
         </figure>
       </div>
@@ -312,9 +315,9 @@
         </ul>
       </div>
       <div class="phones">
-        <img class="phone" src="img/m-start.webp" alt="صفحه شروع NoSidian روی گوشی" loading="lazy" width="780" height="1688">
-        <img class="phone" src="img/m-note.webp" alt="یک یادداشت باز روی گوشی" loading="lazy" width="780" height="1688">
-        <img class="phone" src="img/m-files.webp" alt="فهرست فایل‌ها روی گوشی" loading="lazy" width="780" height="1688">
+        <img class="phone" src="img/m-start.webp" srcset="img/m-start-sm.webp 390w, img/m-start.webp 780w" sizes="(max-width: 720px) 30vw, 200px" alt="صفحه شروع NoSidian روی گوشی" loading="lazy" width="780" height="1688">
+        <img class="phone" src="img/m-note.webp" srcset="img/m-note-sm.webp 390w, img/m-note.webp 780w" sizes="(max-width: 720px) 30vw, 200px" alt="یک یادداشت باز روی گوشی" loading="lazy" width="780" height="1688">
+        <img class="phone" src="img/m-files.webp" srcset="img/m-files-sm.webp 390w, img/m-files.webp 780w" sizes="(max-width: 720px) 30vw, 200px" alt="فهرست فایل‌ها روی گوشی" loading="lazy" width="780" height="1688">
       </div>
     </div>
   </section>
@@ -343,14 +346,14 @@
         <p class="section-lead">آخرین نسخه ۱.۲.۰ است که ۷ آذر ۱۴۰۵ منتشر شد. فایل‌ها از صفحه انتشار در گیت‌هاب دانلود می‌شوند.</p>
       </div>
       <div class="downloads">
-        <article class="dl-card featured">
+        <article class="dl-card featured" id="dl-windows">
           <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3z M12 4.3L21 3v8.5h-9z M3 12.5h7.5v7L3 18.5z M12 12.5h9V21l-9-1.3z"/></svg>
           <h3>ویندوز</h3>
           <p class="dl-meta">فایل نصب <bdi dir="ltr">.exe</bdi> · ویندوز ۱۰ و ۱۱، ۶۴ بیتی</p>
           <p>نسخه‌های بعدی را خود برنامه پیدا می‌کند و با یک کلیک نصب می‌کند.</p>
           <a class="btn btn-primary" href="https://github.com/RezaNoel/NoSidian/releases/tag/v1.2.0" target="_blank" rel="noopener">دانلود نسخه ویندوز</a>
         </article>
-        <article class="dl-card">
+        <article class="dl-card" id="dl-android">
           <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z M6 9a6 6 0 0 1 12 0z M8 4l1.5 2 M16 4l-1.5 2 M3.5 11v5 M20.5 11v5"/></svg>
           <h3>اندروید</h3>
           <p class="dl-meta"><bdi dir="ltr">NoSidian-android.apk</bdi> · گوشی‌های جدید (۶۴ بیتی)</p>
@@ -384,7 +387,7 @@
           </div>
           <div class="release-body">
             <h4>آپدیت‌های جدید</h4>
-            <ul class="changes">
+            <ul class="changes long" id="changes-120">
               <li>آپدیت خودکار نسخه ویندوز</li>
               <li>تم کریسمس و تم ماتریکس</li>
               <li>شبکه ارتباطات و پروفایل افراد</li>
@@ -403,6 +406,7 @@
               <li>دکمه برگشت و اشتراک‌گذاری بومی در گوشی</li>
               <li>APK جدا برای گوشی‌های قدیمی</li>
             </ul>
+            <button type="button" class="show-all" id="show-all-120" aria-controls="changes-120" aria-expanded="false">نمایش هر ۱۷ مورد</button>
             <details class="fixes">
               <summary>باگ‌های رفع‌شده (۱۳ مورد)</summary>
               <ul class="changes">
@@ -526,6 +530,11 @@
     </nav>
   </div>
 </footer>
+
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+  <div class="sticky-cta-text"><strong>NoSidian ۱.۲.۰</strong><span>رایگان برای ویندوز و اندروید</span></div>
+  <a class="btn btn-primary" href="#download" tabindex="-1">دانلود</a>
+</div>
 
 <dialog class="lightbox" id="lightbox" aria-label="نمایش بزرگ تصویر">
   <button type="button" class="lightbox-close" id="lightbox-close" aria-label="بستن">
