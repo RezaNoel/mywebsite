@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoSidian</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="NoSidian، یادداشت‌نویس مارک‌داون رایگان و متن‌باز با فلش‌کارت، پروژه، تمرکز و همراه سه‌بعدی، برای ویندوز و اندروید.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="NoSidian">
+      <img src="icon.png" alt="" width="32" height="32">
+      <span>NoSidian</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">باز کردن منو</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="منوی اصلی">
+      <a href="/">سایت رضا نوئل</a>
+      <a href="#tour">گشت در برنامه</a>
+      <a href="#features">امکانات</a>
+      <a href="#themes">تم‌ها</a>
+      <a href="#versions">نسخه‌ها</a>
+      <a href="#faq">سؤالات</a>
+      <a class="nav-cta" href="#download">دانلود</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <a class="pill" href="#versions"><span class="pill-tag">جدید</span> نسخه ۱.۲.۰ با آپدیت خودکار و تم کریسمس</a>
+        <h1>یادداشت، مطالعه، پروژه و تمرکز. <span class="accent">همه در یک برنامه.</span></h1>
+        <p class="lead">NoSidian یک برنامه یادداشت‌نویسی با مارک‌داون است که بدون اینترنت کار می‌کند. یادداشت‌ها، فلش‌کارت‌ها، پروژه‌ها، کتاب‌ها و فایل‌های PDF را یک‌جا نگه می‌دارد و همه چیز به صورت فایل‌های ساده روی دستگاه خودت ذخیره می‌شود.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="#download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+            دانلود رایگان
+          </a>
+          <a class="btn btn-secondary btn-lg" href="#video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+            دیدن ویدیو معرفی
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li>ویندوز ۱۰ و ۱۱</li>
+          <li>اندروید</li>
+          <li>متن‌باز با مجوز MIT</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <canvas id="graph-canvas" aria-hidden="true"></canvas>
+        <figure class="hero-shot">
+          <img src="img/ws.webp" alt="فضای کار NoSidian با یک یادداشت باز، پنل ویژگی‌ها و فهرست فایل‌ها" width="1440" height="900" fetchpriority="high">
+        </figure>
+        <img class="hero-phone" src="img/m-start.webp" alt="صفحه شروع NoSidian روی گوشی" width="780" height="1688">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="NoSidian در چند عدد">
+    <div class="wrap stats-row">
+      <div class="stat"><span class="stat-num" data-count="14">۱۴</span><span class="stat-label">زبان، با فارسی و عربی راست‌چین</span></div>
+      <div class="stat"><span class="stat-num" data-count="8">۸</span><span class="stat-label">تم آماده و ۷ رنگ تأکیدی</span></div>
+      <div class="stat"><span class="stat-num" data-count="20" data-suffix="+">۲۰+</span><span class="stat-label">ویجت برای داشبورد خانه</span></div>
+      <div class="stat"><span class="stat-num" data-count="0">۰</span><span class="stat-label">تبلیغ، اشتراک یا هزینه</span></div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section class="section" id="video">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">ویدیو معرفی</p>
+        <h2>در چند دقیقه ببین NoSidian چطور کار می‌کند</h2>
+      </div>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/tYeOZwpG_Bg" title="ویدیو معرفی NoSidian" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="video-alt"><a href="https://youtu.be/tYeOZwpG_Bg" target="_blank" rel="noopener">دیدن ویدیو در یوتیوب</a></p>
+    </div>
+  </section>
+
+  <!-- Tour -->
+  <section class="section section-alt" id="tour">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">گشت در برنامه</p>
+        <h2>هر بخش را از نزدیک ببین</h2>
+        <p class="section-lead">این تصاویر از نسخه ۱.۲.۰ و گنجینه نمونه‌ای گرفته شده که همراه برنامه می‌آید. روی هر تصویر بزنی، بزرگ می‌شود.</p>
+      </div>
+      <div class="tour">
+        <div class="tour-tabs" role="tablist" aria-label="بخش‌های برنامه">
+          <button type="button" role="tab" id="tab-ws" aria-controls="panel-tour" aria-selected="true" data-img="img/ws.webp" data-title="فضای کار" data-text="ویرایشگر و پیش‌نمایش کنار هم، فهرست فایل‌ها، پیوندهای ورودی و خروجی و ویژگی‌های هر یادداشت.">فضای کار</button>
+          <button type="button" role="tab" id="tab-dash" aria-controls="panel-tour" aria-selected="false" data-img="img/dashboard.webp" data-title="داشبورد خانه" data-text="کارت‌های موعد مرور، آمار گنجینه، همراه، چک‌لیست و فهرست کتاب و فیلم در یک صفحه.">داشبورد</button>
+          <button type="button" role="tab" id="tab-cards" aria-controls="panel-tour" aria-selected="false" data-img="img/flashcards.webp" data-title="فلش‌کارت‌ها" data-text="دسته‌ها از روی برچسب‌ها ساخته می‌شوند و هر روز کارت‌هایی که وقت مرورشان رسیده آماده است.">فلش‌کارت</button>
+          <button type="button" role="tab" id="tab-kanban" aria-controls="panel-tour" aria-selected="false" data-img="img/kanban.webp" data-title="کانبان" data-text="هر یادداشت مارک‌داون می‌تواند تخته کانبان باشد. کارت‌ها را جابه‌جا کن و فایل خودش به‌روز می‌شود.">کانبان</button>
+          <button type="button" role="tab" id="tab-zen" aria-controls="panel-tour" aria-selected="false" data-img="img/zen.webp" data-title="استودیوی تمرکز ذن" data-text="بلوک‌های تمرکز و استراحت، صدای محیطی و برنامه جلسه، روی یک صفحه جدا و بی‌حواس‌پرتی.">ذن</button>
+          <button type="button" role="tab" id="tab-pet" aria-controls="panel-tour" aria-selected="false" data-img="img/pet.webp" data-title="همراه سه‌بعدی" data-text="Kuro با مطالعه و نوشتن تو سطح می‌گیرد، غذا می‌خورد و حال و حوصله‌اش را نشان می‌دهد.">همراه</button>
+          <button type="button" role="tab" id="tab-graph" aria-controls="panel-tour" aria-selected="false" data-img="img/graph.webp" data-title="گراف دانش" data-text="یادداشت‌ها و پیوندهایشان به صورت گراف. گره‌ها را جابه‌جا کن و ارتباط ایده‌ها را ببین.">گراف</button>
+        </div>
+        <div class="tour-stage" id="panel-tour" role="tabpanel" aria-labelledby="tab-ws">
+          <div class="window">
+            <div class="window-bar"><span></span><span></span><span></span><p id="tour-caption">فضای کار</p></div>
+            <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
+              <img id="tour-img" src="img/ws.webp" alt="فضای کار NoSidian" width="1440" height="900">
+            </button>
+          </div>
+          <p class="tour-text" id="tour-text">ویرایشگر و پیش‌نمایش کنار هم، فهرست فایل‌ها، پیوندهای ورودی و خروجی و ویژگی‌های هر یادداشت.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature deep dives -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">امکانات</p>
+        <h2>ابزارهایی که برای یادگرفتن و کار روزانه لازم داری</h2>
+      </div>
+
+      <article class="feature-row">
+        <div class="feature-copy">
+          <p class="feature-tag">نوشتن</p>
+          <h3>مارک‌داون، با همه چیزهایی که دنبالش هستی</h3>
+          <p>یادداشت‌ها فایل‌های ‎.md‎ معمولی هستند که با هر ویرایشگری باز می‌شوند. با <code dir="ltr">[[نام یادداشت]]</code> یادداشت‌ها را به هم وصل کن و پیوندهای ورودی را کنار متن ببین.</p>
+          <ul class="checks">
+            <li>حالت ویرایش، دوپنجره، مطالعه، نقشه ذهنی، کانبان و اسلاید</li>
+            <li>فرمول ریاضی، نمودار Mermaid، جدول قابل ویرایش و کادر توضیح</li>
+            <li>ویژگی‌ها با نوع داده: متن، عدد، تاریخ، تیک، برچسب، پیوند و تصویر</li>
+            <li>ضمیمه فایل، تغییر اندازه تصویر، کارت یوتیوب و کارت لینک</li>
+            <li>تاریخچه نسخه‌های هر یادداشت و خروجی Markdown، HTML و PDF</li>
+          </ul>
+        </div>
+        <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
+          <img src="img/ws.webp" alt="ویرایشگر مارک‌داون NoSidian در حالت دوپنجره" loading="lazy" width="1440" height="900">
+        </button>
+      </article>
+
+      <article class="feature-row flip">
+        <div class="feature-copy">
+          <p class="feature-tag">یادگیری</p>
+          <h3>فلش‌کارت با مرور فاصله‌دار</h3>
+          <p>کارت‌ها را داخل خود یادداشت‌ها بنویس. برنامه زمان مرور هر کارت را با الگوریتم FSRS یا SM-2 تنظیم می‌کند تا چیزی که یاد گرفته‌ای فراموش نشود.</p>
+          <ul class="checks">
+            <li>کارت پرسش و پاسخ و کارت جای خالی <code dir="ltr">{{c1::...}}</code></li>
+            <li>دسته‌بندی خودکار بر اساس برچسب‌ها</li>
+            <li>ساخت کارت از متن انتخاب‌شده در PDF</li>
+            <li>آمار مرور روزانه و صف کارت‌های موعد در داشبورد</li>
+          </ul>
+        </div>
+        <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
+          <img src="img/flashcards.webp" alt="صفحه فلش‌کارت‌ها با دسته‌های مختلف" loading="lazy" width="1440" height="900">
+        </button>
+      </article>
+
+      <article class="feature-row">
+        <div class="feature-copy">
+          <p class="feature-tag">پروژه‌ها</p>
+          <h3>کانبانی که خودش یک فایل مارک‌داون است</h3>
+          <p>هر تیتر <code dir="ltr">## عنوان</code> در یادداشت یک ستون و هر خط <code dir="ltr">- [ ] کار</code> یک کارت می‌شود. کارت‌ها را روی تخته جابه‌جا کن و یادداشت خودش به‌روز می‌شود. تغییر از هر طرف، طرف دیگر را هم به‌روز می‌کند.</p>
+          <ul class="checks">
+            <li>جابه‌جایی کارت با ماوس، لمس یا صفحه‌کلید</li>
+            <li>نمودار وابستگی بین کارهای پروژه</li>
+            <li>ویجت کانبان و کارهای باز در داشبورد خانه</li>
+            <li>پشتیبانی از روش‌های PARA و Zettelkasten</li>
+          </ul>
+        </div>
+        <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
+          <img src="img/kanban.webp" alt="تخته کانبان پروژه در NoSidian" loading="lazy" width="1440" height="900">
+        </button>
+      </article>
+
+      <article class="feature-row flip">
+        <div class="feature-copy">
+          <p class="feature-tag">داشبورد</p>
+          <h3>صفحه خانه‌ای که خودت می‌چینی</h3>
+          <p>بیش از ۲۰ ویجت داری که می‌توانی هر کدام را اضافه، جابه‌جا یا حذف کنی. برای مطالعه، نوشتن، پروژه یا ترکیبی از همه، چیدمان آماده هم هست.</p>
+          <ul class="checks">
+            <li>فلش‌کارت‌های موعد، تایمر تمرکز، هدف نوشتن و ثبت سریع</li>
+            <li>یادداشت‌های اخیر و ستاره‌دار، برچسب‌ها و تقویم</li>
+            <li>در حال خواندن، فهرست تماشا، افراد و مرور یادداشت‌های قدیمی</li>
+            <li>شمارش معکوس تا مهلت پروژه و کاور دلخواه</li>
+          </ul>
+        </div>
+        <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
+          <img src="img/dashboard.webp" alt="داشبورد خانه با ویجت‌های مختلف" loading="lazy" width="1440" height="900">
+        </button>
+      </article>
+
+      <article class="feature-row">
+        <div class="feature-copy">
+          <p class="feature-tag">تمرکز</p>
+          <h3>استودیوی ذن برای کار عمیق</h3>
+          <p>حالت ذن روی صفحه‌ای جدا باز می‌شود و همه چیز جز کار فعلی را کنار می‌گذارد. جلسه‌ات را با بلوک‌های تمرکز و استراحت بچین و صدای محیطی دلخواهت را پخش کن.</p>
+          <ul class="checks">
+            <li>تایمر پومودورو با بلوک‌های قابل تنظیم</li>
+            <li>صدای محیطی: باران، باد، موج، شومینه، کافه و پرندگان</li>
+            <li>جلوه‌های آب‌وهوا و پس‌زمینه رنگی ملایم</li>
+            <li>هشدار یک دقیقه پیش از پایان هر بلوک</li>
+          </ul>
+        </div>
+        <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
+          <img src="img/zen.webp" alt="استودیوی تمرکز ذن با تایمر و صداهای محیطی" loading="lazy" width="1440" height="900">
+        </button>
+      </article>
+
+      <article class="feature-row flip">
+        <div class="feature-copy">
+          <p class="feature-tag">همراه</p>
+          <h3>Kuro، همراه سه‌بعدی تو</h3>
+          <p>هر بار که مرور می‌کنی، می‌نویسی یا جلسه تمرکز را تمام می‌کنی، همراهت سکه و تجربه می‌گیرد. با سکه‌ها برایش غذا و وسیله بخر و حالش را خوب نگه دار.</p>
+          <ul class="checks">
+            <li>مدل سه‌بعدی زنده با حرکت و حالت‌های مختلف</li>
+            <li>سطح، سیری، انرژی و شادی</li>
+            <li>فروشگاه غذا و لوازم</li>
+            <li>اگر نخواهی، با یک کلید خاموش می‌شود</li>
+          </ul>
+        </div>
+        <button type="button" class="feature-media zoom-btn" data-zoom aria-label="بزرگ کردن تصویر">
+          <img src="img/pet.webp" alt="همراه سه‌بعدی Kuro و آمار او" loading="lazy" width="1440" height="900">
+        </button>
+      </article>
+
+      <h3 class="all-title">و خیلی بیشتر</h3>
+      <ul class="mini-grid">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h5"/></svg><div><h4>خواندن PDF</h4><p>جستجو، فهرست مطالب، رنگ مطالعه، نقل‌قول در یادداشت و ساخت فلش‌کارت از متن.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5"/></svg><div><h4>یادداشت روزانه و تقویم</h4><p>تقویم شمسی و میلادی، قالب یادداشت روزانه و اتصال اختیاری به تقویم گوگل.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4"/></svg><div><h4>جستجوی سریع</h4><p>جستجوی تمام‌متن با پشتیبانی بهتر از فارسی و عربی که غلط تایپی را هم می‌فهمد.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M8 9l3 3-3 3 M13 15h4"/></svg><div><h4>پالت دستورات و میانبرها</h4><p>همه کارها با صفحه‌کلید. پرش سریع بین یادداشت‌ها و میانبرهای قابل تغییر.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20a6 6 0 0 1 12 0 M17 11a2.5 2.5 0 1 0 0-5 M21 20a5 5 0 0 0-4-4.9"/></svg><div><h4>افراد و شبکه ارتباطی</h4><p>پروفایل افراد، اشاره با @ در یادداشت‌ها و نمایش ارتباط‌ها.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5z M11 4h4v16h-4z M17 5l3 1-3 14-3-1"/></svg><div><h4>قفسه کتاب و فیلم</h4><p>کتاب‌ها و فیلم‌ها با کاور، همگام با یادداشت‌ها، و گزینه «یکی برایم انتخاب کن».</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18"/></svg><div><h4>۱۴ زبان</h4><p>فارسی، عربی، انگلیسی، فرانسوی، آلمانی، ژاپنی و زبان‌های دیگر، با چیدمان راست‌چین کامل.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z M5 9h14 M12 9v5 M9 20l3-6 3 6"/></svg><div><h4>دسترس‌پذیری</h4><p>حالت صفحه‌خوان، ناوبری کامل با صفحه‌کلید و اندازه متن قابل تنظیم.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M7 9l3 3-3 3"/></svg><div><h4>ترمینال یکپارچه</h4><p>فرمان‌های گنجینه داخل برنامه، و پوسته سیستم در صورت نیاز (نسخه دسکتاپ).</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v4 M15 3v4 M7 7h10v4a5 5 0 0 1-10 0z M12 16v5"/></svg><div><h4>اتصال هوش مصنوعی MCP</h4><p>اگر بخواهی، ابزارهای هوش مصنوعی می‌توانند از طریق MCP با گنجینه‌ات کار کنند.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg><div><h4>افزونه CSS و JS</h4><p>ظاهر و رفتار برنامه را با CSS و اسکریپت‌های خودت تغییر بده.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6 M20 4v5h-5"/></svg><div><h4>آپدیت خودکار</h4><p>نسخه ویندوز نسخه‌های جدید را خودش پیدا می‌کند و با یک کلیک نصب می‌کند.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Themes -->
+  <section class="section section-alt" id="themes">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">تم‌ها</p>
+        <h2>ظاهرش را مال خودت کن</h2>
+        <p class="section-lead">هشت تم آماده، هفت رنگ تأکیدی یا رنگ دلخواه، فونت رابط، اندازه متن، گردی گوشه‌ها و تراکم صفحه را خودت انتخاب می‌کنی.</p>
+      </div>
+      <div class="theme-grid">
+        <figure class="theme-card">
+          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-light.webp" alt="NoSidian با تم روشن" loading="lazy" width="1440" height="900"></button>
+          <figcaption>روشن</figcaption>
+        </figure>
+        <figure class="theme-card">
+          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-xmas.webp" alt="NoSidian با تم کریسمس" loading="lazy" width="1440" height="900"></button>
+          <figcaption>کریسمس <span class="new">جدید</span></figcaption>
+        </figure>
+        <figure class="theme-card">
+          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-matrix.webp" alt="NoSidian با تم ماتریکس" loading="lazy" width="1440" height="900"></button>
+          <figcaption>ماتریکس <span class="new">جدید</span></figcaption>
+        </figure>
+        <figure class="theme-card">
+          <button type="button" class="zoom-btn" data-zoom aria-label="بزرگ کردن تصویر"><img src="img/t-papyrus.webp" alt="NoSidian با تم پاپیروس" loading="lazy" width="1440" height="900"></button>
+          <figcaption>پاپیروس</figcaption>
+        </figure>
+      </div>
+      <div class="theme-list">
+        <ul class="chips" aria-label="فهرست تم‌ها">
+          <li>سنگی</li><li>کربن</li><li>قطبی</li><li>موکا</li><li>روشن</li><li>پاپیروس</li><li>کریسمس</li><li>ماتریکس</li>
+        </ul>
+        <ul class="swatches" aria-label="رنگ‌های تأکیدی">
+          <li style="background:#3b7ddd" title="آبی"></li>
+          <li style="background:#1f9e8a" title="فیروزه‌ای"></li>
+          <li style="background:#3f9b4f" title="سبز"></li>
+          <li style="background:#c98a1c" title="کهربایی"></li>
+          <li style="background:#d9566b" title="صورتی"></li>
+          <li style="background:#7c5cdb" title="بنفش"></li>
+          <li style="background:#64748b" title="خاکستری"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile -->
+  <section class="section" id="mobile">
+    <div class="wrap mobile-grid">
+      <div class="mobile-copy">
+        <p class="kicker">روی گوشی</p>
+        <h2>همان گنجینه، در جیبت</h2>
+        <p class="section-lead">نسخه اندروید برای صفحه لمسی طراحی شده است: نوار پایین برای جابه‌جایی سریع، دکمه برگشت گوشی، اشتراک‌گذاری با برنامه‌های دیگر و منوی لمس طولانی.</p>
+        <ul class="checks">
+          <li>یادداشت‌ها، فلش‌کارت‌ها، ذن و همراه روی گوشی هم هستند</li>
+          <li>نسخه جداگانه برای گوشی‌های قدیمی (۳۲ بیتی)</li>
+          <li>با هر ابزار همگام‌سازی پوشه، گنجینه را بین دستگاه‌ها جابه‌جا کن</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <img class="phone" src="img/m-start.webp" alt="صفحه شروع NoSidian روی گوشی" loading="lazy" width="780" height="1688">
+        <img class="phone" src="img/m-note.webp" alt="یک یادداشت باز روی گوشی" loading="lazy" width="780" height="1688">
+        <img class="phone" src="img/m-files.webp" alt="فهرست فایل‌ها روی گوشی" loading="lazy" width="780" height="1688">
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section section-ink">
+    <div class="wrap privacy">
+      <div>
+        <p class="kicker">حریم خصوصی</p>
+        <h2>یادداشت‌هایت فقط مال خودت است</h2>
+      </div>
+      <div class="privacy-points">
+        <div><h3>بدون حساب کاربری</h3><p>برای استفاده لازم نیست جایی ثبت‌نام کنی.</p></div>
+        <div><h3>بدون اینترنت</h3><p>همه چیز روی دستگاه خودت اجرا و ذخیره می‌شود.</p></div>
+        <div><h3>فایل‌های باز</h3><p>یادداشت‌ها مارک‌داون ساده‌اند. هر وقت بخواهی با برنامه دیگری بازشان کن.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">دانلود</p>
+        <h2>NoSidian را رایگان دانلود کن</h2>
+        <p class="section-lead">آخرین نسخه ۱.۲.۰ است که ۷ آذر ۱۴۰۵ منتشر شد. فایل‌ها از صفحه انتشار در گیت‌هاب دانلود می‌شوند.</p>
+      </div>
+      <div class="downloads">
+        <article class="dl-card featured">
+          <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3z M12 4.3L21 3v8.5h-9z M3 12.5h7.5v7L3 18.5z M12 12.5h9V21l-9-1.3z"/></svg>
+          <h3>ویندوز</h3>
+          <p class="dl-meta">فایل نصب <bdi dir="ltr">.exe</bdi> · ویندوز ۱۰ و ۱۱، ۶۴ بیتی</p>
+          <p>نسخه‌های بعدی را خود برنامه پیدا می‌کند و با یک کلیک نصب می‌کند.</p>
+          <a class="btn btn-primary" href="https://github.com/RezaNoel/NoSidian/releases/tag/v1.2.0" target="_blank" rel="noopener">دانلود نسخه ویندوز</a>
+        </article>
+        <article class="dl-card">
+          <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z M6 9a6 6 0 0 1 12 0z M8 4l1.5 2 M16 4l-1.5 2 M3.5 11v5 M20.5 11v5"/></svg>
+          <h3>اندروید</h3>
+          <p class="dl-meta"><bdi dir="ltr">NoSidian-android.apk</bdi> · گوشی‌های جدید (۶۴ بیتی)</p>
+          <p>برای بیشتر گوشی‌هایی که در چند سال اخیر ساخته شده‌اند.</p>
+          <a class="btn btn-primary" href="https://github.com/RezaNoel/NoSidian/releases/tag/v1.2.0" target="_blank" rel="noopener">دانلود نسخه اندروید</a>
+        </article>
+        <article class="dl-card">
+          <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7z M11 18h2"/></svg>
+          <h3>گوشی‌های قدیمی</h3>
+          <p class="dl-meta"><bdi dir="ltr">NoSidian-android-old.apk</bdi> · گوشی‌های ۳۲ بیتی</p>
+          <p>اگر نسخه اصلی روی گوشی‌ات نصب نشد، این را امتحان کن.</p>
+          <a class="btn btn-secondary" href="https://github.com/RezaNoel/NoSidian/releases/tag/v1.2.0" target="_blank" rel="noopener">دانلود نسخه قدیمی</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Versions -->
+  <section class="section section-alt" id="versions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">نسخه‌ها</p>
+        <h2>چه چیزهایی تغییر کرده</h2>
+      </div>
+      <ol class="timeline">
+        <li class="release current">
+          <div class="release-head">
+            <span class="release-ver" dir="ltr">v1.2.0</span>
+            <span class="badge">آخرین نسخه</span>
+            <time datetime="2026-11-28">۷ آذر ۱۴۰۵</time>
+          </div>
+          <div class="release-body">
+            <h4>آپدیت‌های جدید</h4>
+            <ul class="changes">
+              <li>آپدیت خودکار نسخه ویندوز</li>
+              <li>تم کریسمس و تم ماتریکس</li>
+              <li>شبکه ارتباطات و پروفایل افراد</li>
+              <li>اشاره به افراد با @</li>
+              <li>ویجت‌های جدید خانه: کانبان، کارهای باز، افراد، مرور، PARA و Zettelkasten</li>
+              <li>پشتیبانی از روش‌های PARA و Zettelkasten</li>
+              <li>همگام‌سازی پوشه کتاب و فیلم، کاور و «یکی برایم انتخاب کن»</li>
+              <li>کارت تاشو برای کتاب، فیلم و افراد</li>
+              <li>ویژگی‌ها (Properties) با نوع داده</li>
+              <li>ضمیمه فایل، ویرایش جدول و تغییر اندازه تصویر</li>
+              <li>پخش‌کننده و کارت یوتیوب، کارت لینک</li>
+              <li>جستجوی بهتر فارسی و عربی، مقاوم به غلط تایپی</li>
+              <li>چیدمان و جابه‌جایی گره‌ها در گراف</li>
+              <li>تنظیمات ساده‌تر و دکمه‌های قابل تنظیم صفحه شروع</li>
+              <li>صدای جدا برای کارهای مهم</li>
+              <li>دکمه برگشت و اشتراک‌گذاری بومی در گوشی</li>
+              <li>APK جدا برای گوشی‌های قدیمی</li>
+            </ul>
+            <details class="fixes">
+              <summary>باگ‌های رفع‌شده (۱۳ مورد)</summary>
+              <ul class="changes">
+                <li>همگام‌سازی دوطرفه کتاب و فیلم با یادداشت</li>
+                <li>اسکرول افقی تم‌ها و تنظیمات با فونت بزرگ</li>
+                <li>ساخته نشدن پوشه‌های Zettelkasten</li>
+                <li>اسکرول نشدن ویژگی‌ها همراه متن</li>
+                <li>نمایش عکس شخص قبلی در کارت افراد</li>
+                <li>باز نشدن لیست ارتباط و ثبت دوباره ویژگی‌ها</li>
+                <li>باز نشدن لینک‌ها در مرورگر</li>
+                <li>پنهان ماندن ریسه چراغ در دسکتاپ</li>
+                <li>دیده نشدن فایل‌های اخیر در پنجره‌های کوتاه</li>
+                <li>اسکرول افقی صفحه ویژگی‌ها در گوشی</li>
+                <li>انتخاب نشدن فایل در «نمایش در پوشه» ویندوز</li>
+                <li>صداهای کلیک بیش از حد</li>
+                <li>خطاهای مبهم ورود با گوگل</li>
+              </ul>
+            </details>
+            <a class="release-link" href="https://github.com/RezaNoel/NoSidian/releases/tag/v1.2.0" target="_blank" rel="noopener">صفحه این نسخه در گیت‌هاب</a>
+          </div>
+        </li>
+        <li class="release">
+          <div class="release-head">
+            <span class="release-ver" dir="ltr">v1.1.0</span>
+            <time datetime="2026-11-22">۱ آذر ۱۴۰۵</time>
+          </div>
+          <div class="release-body">
+            <ul class="changes">
+              <li>نسخه جداگانه اندروید برای گوشی‌های قدیمی با معماری ۳۲ بیتی ARM</li>
+            </ul>
+            <a class="release-link" href="https://github.com/RezaNoel/NoSidian/releases/tag/v1.1.0" target="_blank" rel="noopener">صفحه این نسخه در گیت‌هاب</a>
+          </div>
+        </li>
+        <li class="release">
+          <div class="release-head">
+            <span class="release-ver" dir="ltr">v1.0.0</span>
+            <time datetime="2026-11-22">۱ آذر ۱۴۰۵</time>
+          </div>
+          <div class="release-body">
+            <ul class="changes">
+              <li>اولین نسخه عمومی برای ویندوز و اندروید</li>
+              <li>یادداشت مارک‌داون، فلش‌کارت، پروژه‌ها، داشبورد، گراف، ذن و همراه سه‌بعدی</li>
+            </ul>
+            <a class="release-link" href="https://github.com/RezaNoel/NoSidian/releases/tag/v1.0.0" target="_blank" rel="noopener">صفحه این نسخه در گیت‌هاب</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-wrap">
+      <div class="section-head">
+        <p class="kicker">سؤالات</p>
+        <h2>سؤال‌های رایج</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>NoSidian واقعاً رایگان است؟</summary>
+          <p>بله. برنامه رایگان و متن‌باز است و با مجوز MIT منتشر شده. تبلیغ و اشتراک ندارد.</p>
+        </details>
+        <details>
+          <summary>یادداشت‌هایم کجا ذخیره می‌شوند؟</summary>
+          <p>در پوشه‌ای که خودت انتخاب می‌کنی، روی همان دستگاه. هر یادداشت یک فایل ‎.md‎ معمولی است و هیچ چیزی به سروری فرستاده نمی‌شود.</p>
+        </details>
+        <details>
+          <summary>می‌توانم پوشه یادداشت‌های قبلی‌ام را باز کنم؟</summary>
+          <p>بله. موقع شروع گزینه «باز کردن یک پوشه موجود» را بزن. هر پوشه‌ای از فایل‌های مارک‌داون و PDF باز می‌شود و فایل‌ها همان‌جا می‌مانند.</p>
+        </details>
+        <details>
+          <summary>کدام فایل APK را نصب کنم؟</summary>
+          <p>اول NoSidian-android.apk را امتحان کن. اگر گوشی‌ات قدیمی است و نصب نشد، NoSidian-android-old.apk را نصب کن.</p>
+        </details>
+        <details>
+          <summary>چطور به نسخه جدید آپدیت کنم؟</summary>
+          <p>در ویندوز، برنامه نسخه جدید را خودش پیشنهاد می‌دهد. در اندروید، فایل APK جدید را از همین صفحه بگیر و روی نسخه قبلی نصب کن. یادداشت‌هایت سر جایشان می‌مانند.</p>
+        </details>
+        <details>
+          <summary>به اینترنت نیاز دارد؟</summary>
+          <p>نه. همه امکانات اصلی بدون اینترنت کار می‌کنند. فقط امکانات اختیاری مثل تقویم گوگل یا پخش ویدیوی یوتیوب به اینترنت نیاز دارند.</p>
+        </details>
+        <details>
+          <summary>مشکلی پیدا کردم. کجا گزارش بدهم؟</summary>
+          <p>در بخش Issues صفحه گیت‌هاب پروژه. اگر بتوانی مراحل تکرار مشکل را هم بنویسی، رفعش سریع‌تر می‌شود.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open source CTA -->
+  <section class="section section-alt" id="open-source">
+    <div class="wrap oss">
+      <img src="icon.png" alt="" width="64" height="64">
+      <div class="oss-copy">
+        <h2>متن‌باز و رایگان</h2>
+        <p>کد NoSidian با Rust و Tauri نوشته شده و در گیت‌هاب منتشر شده است. می‌توانی کد را ببینی، مشکل گزارش کنی یا پیشنهاد بدهی.</p>
+      </div>
+      <div class="oss-actions">
+        <a class="btn btn-primary" href="#download">دانلود</a>
+        <a class="btn btn-secondary" href="https://github.com/RezaNoel/NoSidian" target="_blank" rel="noopener">مشاهده در گیت‌هاب</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <img src="icon.png" alt="" width="24" height="24">
+      <span>NoSidian · مجوز MIT</span>
+    </div>
+    <nav class="footer-nav" aria-label="پیوندهای پایین صفحه">
+      <a href="#features">امکانات</a>
+      <a href="#versions">نسخه‌ها</a>
+      <a href="#download">دانلود</a>
+      <a href="https://github.com/RezaNoel/NoSidian/issues" target="_blank" rel="noopener">گزارش مشکل</a>
+      <a href="/">rezanoel.ir</a>
+      <a href="https://github.com/RezaNoel" target="_blank" rel="noopener">RezaNoel در گیت‌هاب</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="نمایش بزرگ تصویر">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="بستن">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <img id="lightbox-img" src="img/ws.webp" alt="">
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
