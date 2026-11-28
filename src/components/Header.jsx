@@ -20,7 +20,7 @@ export default function Header({ darkMode, setDarkMode, changeLanguage }) {
         </div>
         
         {/* 📱💻 سیستم ناوبری هوشمند با چیدمان ترتیب داینامیک */}
-        <nav className={`w-full md:w-auto grid grid-cols-5 md:flex md:gap-8 font-medium text-[10px] md:text-sm items-center text-center ${
+        <nav className={`w-full md:w-auto grid grid-cols-6 md:flex md:gap-8 font-medium text-[10px] md:text-sm items-center text-center ${
           darkMode ? 'text-pistachio' : 'text-slate-600'
         }`}>
           
@@ -60,8 +60,16 @@ export default function Header({ darkMode, setDarkMode, changeLanguage }) {
             <span>{t('about')}</span>
           </a>
 
+          {/* NoSidian product page (static page in public/nosidian) */}
+          <a href="/nosidian/" className="order-5 md:order-none flex flex-col md:flex-row items-center gap-1.5 hover:text-caribbean-green transition-colors py-1 group">
+            <svg className="w-4 h-4 md:w-4 md:h-4 transition-colors group-hover:stroke-caribbean-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 4h10l4 4v12H5z M15 4v4h4 M8 13h8 M8 17h5" />
+            </svg>
+            <span>{t('nosidian')}</span>
+          </a>
+
           {/* 🛠️ ستون ۵ موبایل: کپسول تنظیمات (فقط در موبایل نمایش داده می‌شود) */}
-          <div className="order-5 md:hidden flex flex-col items-center justify-center">
+          <div className="order-6 md:hidden flex flex-col items-center justify-center">
             <div className={`flex items-center p-0.5 rounded-full border scale-95 ${
               darkMode ? 'bg-pine/60 border-forest' : 'bg-slate-100 border-slate-300'
             }`}>
