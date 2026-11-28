@@ -7,6 +7,8 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasGsap = typeof gsap !== 'undefined' && !reduceMotion;
   var faDigits = function (n) { return Number(n).toLocaleString('fa-IR'); };
+  var isPhone = window.matchMedia('(max-width: 720px)').matches;
+  var smallSrc = function (src) { return src.replace(/\.webp$/, '-sm.webp'); };
 
   /* ---------- 1. Mobile nav ---------- */
   var toggle = document.getElementById('nav-toggle');
@@ -28,7 +30,7 @@
   var panel = document.getElementById('panel-tour');
 
   // Preload tour images so switching is instant
-  tabs.forEach(function (t) { var i = new Image(); i.src = t.dataset.img; });
+  tabs.forEach(function (t) { var i = new Image(); i.src = isPhone ? smallSrc(t.dataset.img) : t.dataset.img; });
 
   function selectTab(tab) {
     if (tab.getAttribute('aria-selected') === 'true') return;
@@ -39,6 +41,7 @@
     });
     panel.setAttribute('aria-labelledby', tab.id);
     var swap = function () {
+      tourImg.srcset = smallSrc(tab.dataset.img) + ' 720w, ' + tab.dataset.img + ' 1440w';
       tourImg.src = tab.dataset.img;
       tourImg.alt = tab.dataset.title;
       tourText.textContent = tab.dataset.text;
@@ -76,7 +79,7 @@
       if (!btn) return;
       var img = btn.querySelector('img');
       if (!img) return;
-      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.src = img.getAttribute('src');
       lightboxImg.alt = img.alt;
       lightbox.showModal();
       if (hasGsap) gsap.fromTo(lightboxImg, { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'power3.out' });
@@ -86,6 +89,64 @@
   } else {
     // No dialog support: make zoom buttons inert
     document.querySelectorAll('[data-zoom]').forEach(function (b) { b.style.cursor = 'default'; });
+  }
+
+  /* ---------- Video: load YouTube only after a tap ---------- */
+  var playBtn = document.getElementById('video-play');
+  if (playBtn) {
+    playBtn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube.com/embed/' + playBtn.dataset.video + '?autoplay=1&rel=0';
+      frame.title = 'ویدیو معرفی NoSidian';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      playBtn.replaceWith(frame);
+    });
+  }
+
+  /* ---------- Changelog: show all on phones ---------- */
+  var showAll = document.getElementById('show-all-120');
+  var longList = document.getElementById('changes-120');
+  if (showAll && longList) {
+    showAll.addEventListener('click', function () {
+      var open = longList.classList.toggle('open');
+      showAll.setAttribute('aria-expanded', open ? 'true' : 'false');
+      showAll.textContent = open ? 'نمایش کمتر' : 'نمایش هر ۱۷ مورد';
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+  }
+
+  /* ---------- Android visitors see the Android download first ---------- */
+  if (/Android/i.test(navigator.userAgent)) {
+    var heroBtn = document.getElementById('hero-download');
+    var android = document.getElementById('dl-android');
+    var windows = document.getElementById('dl-windows');
+    if (heroBtn) heroBtn.lastChild.textContent = ' دانلود برای اندروید';
+    if (android && windows) {
+      windows.classList.remove('featured');
+      android.classList.add('featured');
+      windows.parentNode.insertBefore(android, windows);
+    }
+  }
+
+  /* ---------- Sticky download bar on phones ---------- */
+  var sticky = document.getElementById('sticky-cta');
+  if (sticky && 'IntersectionObserver' in window) {
+    var heroGone = false, downloadVisible = false, footerVisible = false;
+    var update = function () {
+      var show = heroGone && !downloadVisible && !footerVisible;
+      sticky.classList.toggle('show', show);
+      sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+      var link = sticky.querySelector('a');
+      if (link) link.tabIndex = show ? 0 : -1;
+    };
+    var watch = function (el, fn) {
+      if (!el) return;
+      new IntersectionObserver(function (entries) { fn(entries[entries.length - 1].isIntersecting); update(); }).observe(el);
+    };
+    watch(document.getElementById('hero-download'), function (v) { heroGone = !v; });
+    watch(document.getElementById('download'), function (v) { downloadVisible = v; });
+    watch(document.querySelector('.site-footer'), function (v) { footerVisible = v; });
   }
 
   /* ---------- 4. Three.js knowledge graph ---------- */
@@ -103,7 +164,7 @@
     } catch (err) {
       return null;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPhone ? 1.5 : 2));
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -112,7 +173,7 @@
     var group = new THREE.Group();
     scene.add(group);
 
-    var COUNT = 72;
+    var COUNT = isPhone ? 44 : 72;
     var positions = [];
     var golden = Math.PI * (3 - Math.sqrt(5));
     for (var i = 0; i < COUNT; i++) {
@@ -158,7 +219,7 @@
 
     var signalMat = new THREE.MeshBasicMaterial({ color: cssColor('--accent') });
     var signals = [];
-    for (var k = 0; k < 12; k++) {
+    for (var k = 0; k < (isPhone ? 6 : 12); k++) {
       var sm = new THREE.Mesh(nodeGeo, signalMat);
       sm.scale.setScalar(0.045);
       group.add(sm);
@@ -318,7 +379,7 @@
   gsap.utils.toArray('.feature-row').forEach(function (row) {
     var flip = row.classList.contains('flip');
     var tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 80%', once: true } });
-    tl.from(row.querySelector('.feature-media'), { x: flip ? 60 : -60, opacity: 0, duration: 0.9, ease: 'power3.out' })
+    tl.from(row.querySelector('.feature-media'), { x: isPhone ? 0 : (flip ? 60 : -60), y: isPhone ? 30 : 0, opacity: 0, duration: 0.9, ease: 'power3.out' })
       .from(row.querySelectorAll('.feature-copy > *'), { y: 20, opacity: 0, duration: 0.6, stagger: 0.07, ease: 'power2.out' }, 0.1)
       .from(row.querySelectorAll('.checks li'), { x: 16, opacity: 0, duration: 0.4, stagger: 0.05 }, 0.4);
   });
@@ -342,7 +403,7 @@
     y: 80, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out',
     scrollTrigger: { trigger: '.phones', start: 'top 85%', once: true }
   });
-  gsap.utils.toArray('.phone').forEach(function (ph, idx) {
+  if (!isPhone) gsap.utils.toArray('.phone').forEach(function (ph, idx) {
     gsap.to(ph, {
       yPercent: idx === 1 ? -6 : 4, ease: 'none',
       scrollTrigger: { trigger: '.phones', start: 'top bottom', end: 'bottom top', scrub: true }
