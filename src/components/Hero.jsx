@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 // وارد کردن آیکون‌های خطی و مدرن از لوساید
 import { Code2, Video, Globe, Play } from 'lucide-react';
 /* 👈 عکس شما از پوشه assets */
-import myAvatar from '../assets/image.png';
+import myAvatar from '../assets/Image.png';
 
 export default function Hero({ darkMode }) {
   const { t, i18n } = useTranslation();

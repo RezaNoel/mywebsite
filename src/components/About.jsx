@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mail, MapPin, GraduationCap } from 'lucide-react';
 import { blogList } from '../data/blogList';
-import myAvatar from '../assets/image.png';
+import myAvatar from '../assets/Image.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
