@@ -105,8 +105,8 @@
   }
 
   /* ---------- Changelog: show all on phones ---------- */
-  var showAll = document.getElementById('show-all-120');
-  var longList = document.getElementById('changes-120');
+  var showAll = document.getElementById('show-all-130');
+  var longList = document.getElementById('changes-130');
   if (showAll && longList) {
     showAll.addEventListener('click', function () {
       var open = longList.classList.toggle('open');
@@ -137,8 +137,7 @@
       var show = heroGone && !downloadVisible && !footerVisible;
       sticky.classList.toggle('show', show);
       sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
-      var link = sticky.querySelector('a');
-      if (link) link.tabIndex = show ? 0 : -1;
+      sticky.querySelectorAll('a').forEach(function (link) { link.tabIndex = show ? 0 : -1; });
     };
     var watch = function (el, fn) {
       if (!el) return;
