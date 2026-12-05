@@ -267,6 +267,7 @@ h1 .accent { color: var(--accent); display: block; }
 .dl-meta { color: var(--accent); font-weight: 500; font-size: 0.9rem; overflow-wrap: anywhere; }
 .dl-card p:not(.dl-meta) { color: var(--muted); }
 .dl-card .btn { margin-top: auto; }
+.dl-card .btn.dl-alt { margin-top: 0; }
 .dl-card.dl-web { grid-column: 1 / -1; }
 
 /* Versions timeline */
