@@ -105,16 +105,17 @@
   }
 
   /* ---------- Changelog: show all on phones ---------- */
-  var showAll = document.getElementById('show-all-130');
-  var longList = document.getElementById('changes-130');
-  if (showAll && longList) {
+  document.querySelectorAll('.show-all').forEach(function (showAll) {
+    var longList = document.getElementById(showAll.getAttribute('aria-controls'));
+    if (!longList) return;
+    var allLabel = showAll.textContent;
     showAll.addEventListener('click', function () {
       var open = longList.classList.toggle('open');
       showAll.setAttribute('aria-expanded', open ? 'true' : 'false');
-      showAll.textContent = open ? 'نمایش کمتر' : 'نمایش هر ۱۷ مورد';
+      showAll.textContent = open ? 'نمایش کمتر' : allLabel;
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
-  }
+  });
 
   /* ---------- Android visitors see the Android download first ---------- */
   if (/Android/i.test(navigator.userAgent)) {
