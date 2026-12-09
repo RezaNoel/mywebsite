@@ -289,6 +289,7 @@ h1 .accent { color: var(--accent); display: block; }
 .fixes summary { cursor: pointer; font-weight: 700; color: var(--accent); padding-block: 4px; }
 .fixes[open] summary { margin-bottom: 8px; }
 .release-link { font-size: 0.93rem; font-weight: 500; align-self: flex-start; }
+.mini-ver { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; margin-inline-end: 6px; }
 
 /* FAQ */
 .faq-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; align-items: start; }
